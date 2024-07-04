@@ -17,6 +17,32 @@ This wiki covers the following topics:
 
 To determine the number of 5G base stations required in a specific region, the initial step involves calculating the throughput rate, which is interchangeable with the data rate. This process includes both uplink and downlink portions, known as Time Division Duplexing (TDD) mode. Although the source paper does not detail the separation of uplink and downlink rates, this wiki will address this gap.
 
+## Data Rate Calculation
+
+The data rate is calculated using the following formula:
+
+$$
+\text{Data Rate (Mbps)} = 10^{-6} \cdot \sum_{j=1}^{J} \left( v_{\text{Layers}}^{(j)} \cdot Q_{m}^{(j)} \cdot f^{(j)} \cdot R_{\text{max}} \cdot \frac{N_{\text{PRB}}^{\text{BW}(j), \mu} \cdot 12}{T_{s}^{\mu}} \cdot (1 - \text{OH}^{(j)}) \right)
+$$
+
+where the first constant \(10^{-6}\) is to convert the data rate into Mbps. Each following section will be dedicated to a single variable.
+
+### Variables
+
+- $\sum_{j=1}^{J}$: Sums all subcarriers where $J$ refers to the size of the subcarriers.
+- $v_{\text{Layers}}^{(j)}$: Refers to the number of layers (i.e., transmitters). The paper selects 4.
+- $Q_{m}^{(j)}$: Refers to the type of modulation scheme selected (i.e., 2-QPSK, 4-16 QAM, 6-64 QAM, 8-256 QAM, ...). The paper chooses 256 QAM.
+- $f^{(j)}$: Scaling factor (varies from 0.4, 0.75, 0.8, 1). The paper selects 1.
+- $R_{\text{max}}$: Value depends on the encoding type of 3GPP 38.212 and 3GPP 38.214. (For LDPC code, the maximum number is 948/1024 = 0.92578125, which is what the paper selects)
+- $\text{BW}^{(j)}$: Bandwidth (MHz), should be selected with frequency band and $\mu(i)$ configuration.
+- $N_{\text{PRB}}^{\text{BW}(j), \mu}$: The maximum number of PRBs for the selected $\text{BW}^{(j)}$, $\text{FR}(j)$, and $\mu(j)$.
+- $\text{OH}^{(j)}$: Header for control channels.
+- $T_{s}^{\mu}$: Average duration of the OFDM symbol in the subframe for the value $\mu(j)$ for the normal cyclic prefix, calculated as follows:
+
+$$
+T_{s}^{\mu} = \frac{10^{-6}}{14 \cdot 2^{\mu}}
+$$
+
 ## Cell and Single-User Throughput Calculation
 
 To calculate the throughput for a single user, it is necessary to know the total number of users in a base station and their data usage ratio, as users typically do not use the maximum allocated data simultaneously. This step is crucial for network planning and resource allocation.
