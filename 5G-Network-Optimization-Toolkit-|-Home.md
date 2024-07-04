@@ -1,5 +1,3 @@
-# 5G Network Optimization Toolkit: A Comprehensive Overview
-
 ## Introduction
 
 This wiki presents a detailed analysis of fundamental 5G parameters and their implications for network optimization. The focus is on mathematical models used to estimate the data transfer rate (throughput) in 5G New Radio (NR) systems. These models are essential for evaluating whether the current network parameters, such as the number of 5G base stations, modulation schemes, and bandwidth ranges, are adequate or need reconsideration.
@@ -43,6 +41,49 @@ $$
 T_{s}^{\mu} = \frac{10^{-6}}{14 \cdot 2^{\mu}}
 $$
 
+![image](https://github.com/EngrIbrahimAdnan/5G_network_optimization_suite/assets/123921774/81ff6098-d832-4097-9e54-4b697e622b0d)
+
+To obtain the downlink portion of the Throughput rate, we can find it as follows:
+
+$$
+\text{Downlink Throughput Rate (Mbps)} = \text{Throughput Rate} \cdot (1 - \frac{2}{14})
+$$
+
+Similarly, the uplink portion of the Throughput rate is found as follows:
+
+$$
+\text{Uplink Throughput Rate (Mbps)} = \text{Throughput Rate} \cdot (1 - \frac{11}{14})
+$$
+
+To obtain the downlink Throughput rate for a single user, we can find it as follows:
+
+$$
+\text{Downlink Throughput Rate for single user (Mbps)} = \frac{\text{Downlink Throughput Rate}}{\text{Total number of users in cell}} \cdot C
+$$
+
+Similarly, the uplink Throughput rate for a single user is found as follows:
+
+$$
+\text{Uplink Throughput Rate for single user (Mbps)} = \frac{\text{Uplink Throughput Rate}}{\text{Total number of users in cell}} \cdot C
+$$
+
+C is a constant depending on the arbitrary number of active users in that cell.
+
+Assuming the area of a single 5G base station is circular, the coverage area of a 5G cell can be calculated as
+follows:
+
+$$
+C_{a} = πr^2
+$$
+
+To calculate the total number of 5G base stations required for a given cluster surface area, it is calculated as follows:
+
+$$
+\text{5G gNodeB} = \frac{S_{a}}{C_{a}} 
+$$
+
+Where $S_{a}$ is the surface area of a cluster
+
 ## Cell and Single-User Throughput Calculation
 
 To calculate the throughput for a single user, it is necessary to know the total number of users in a base station and their data usage ratio, as users typically do not use the maximum allocated data simultaneously. This step is crucial for network planning and resource allocation.
@@ -80,6 +121,9 @@ A MATLAB live script has been developed to summarize the calculations discussed 
 ## Comparison with Original Paper Results
 
 The results produced by the MATLAB live script are compared with those from the original paper. Despite the absence of certain bandwidths in the release, the script’s output matches the original results for 50, 80, and 100 MHz bandwidths, for both single cell and single user throughput rates.
+
+![image](https://github.com/EngrIbrahimAdnan/5G_network_optimization_suite/assets/123921774/e94ecee0-96a3-40f8-8ca0-4d176b3516f1)
+
 
 ## Conclusion
 
