@@ -1,3 +1,7 @@
+
+![image](https://github.com/EngrIbrahimAdnan/5G_network_optimization_suite/assets/123921774/77943208-f5a1-4ad8-bd96-03fe62864572)
+
+
 ## Introduction
 
 This wiki presents a detailed analysis of fundamental 5G parameters and their implications for network optimization. The focus is on mathematical models used to estimate the data transfer rate (throughput) in 5G New Radio (NR) systems. These models are essential for evaluating whether the current network parameters, such as the number of 5G base stations, modulation schemes, and bandwidth ranges, are adequate or need reconsideration.
