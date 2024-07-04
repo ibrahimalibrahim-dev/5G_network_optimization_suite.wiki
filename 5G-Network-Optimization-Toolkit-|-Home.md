@@ -132,3 +132,9 @@ This wiki has provided a comprehensive analysis of fundamental 5G calculations n
 **Acknowledgments**
 
 The insights and calculations presented in this wiki are based on both the original paper and additional analyses conducted using MATLAB. Special thanks to my colleagues and mentors who provided valuable feedback and support throughout this project.
+
+**References**
+
+1. https://doi.org/10.54327/set2021/v1.i2.15
+2. https://www.iselect.com.au/internet/5g-australia/5g-vs-4g/
+3. https://rantcell.com/comparison-of-2g-3g-4g-5g.html
